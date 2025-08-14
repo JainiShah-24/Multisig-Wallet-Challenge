@@ -13,7 +13,7 @@ sol! {
         address indexed owner,
         uint256 indexed txIndex,
         address indexed to,
-        uint256 value,
+        uint256 value, 
         bytes data
     );
     event ConfirmTransaction(address indexed owner, uint256 indexed txIndex);
@@ -84,7 +84,7 @@ impl MultiSig {
 
     // The `deposit` method is payable, so it can receive funds.
     #[payable]
-    pub fn deposit(&mut self) {
+    pub fn deposit_js(&mut self) {
         let sender = msg::sender();
         let amount = msg::value();
         evm::log(
